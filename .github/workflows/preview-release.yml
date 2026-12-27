@@ -1,0 +1,29 @@
+name: Publish development preview
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: preview-release
+  cancel-in-progress: false
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package and verify
+        run: python3 scripts/package_preview.py
+      - name: Publish immutable prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="$(python3 -c 'import json; print(json.load(open("SOURCE.json"))["amp_version"])')"
+          tag="v$version"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release $tag already exists; increment the preview version first."
+            exit 1
+          fi
+          gh release create "$tag" dist/alexa_media.zip dist/SHA256SUMS \
+            --target "$GITHUB_SHA" --prerelease --title "Alexa Media Player $version — development preview" \
+            --notes-file RELEASE_NOTES.md
