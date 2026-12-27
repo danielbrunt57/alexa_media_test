@@ -1,0 +1,11 @@
+{
+  "amp_repository": "https://github.com/danielbrunt57/alexa_media_player",
+  "amp_commit": "104e7aff3d3ac30259ce3db9a066f26d397b5acd",
+  "amp_prs": [
+    "https://github.com/alandtse/alexa_media_player/pull/3784"
+  ],
+  "amp_version": "5.27.2b0",
+  "alexapy_version": "1.41.0+danielbrunt.20261227.1",
+  "alexapy_release": "https://gitlab.com/danielbrunt/alexapy/-/releases/validation-2026-12-27.1",
+  "alexapy_wheel_sha256": "37729ec2c49e3934f41aad992b8030f3d6ed3775fa694079bce907ba686fca44"
+}
